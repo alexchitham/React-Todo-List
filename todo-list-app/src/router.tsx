@@ -25,7 +25,7 @@ const todoRoute = createRoute({
 
 // Create the route tree and set up the route instance
 const routeTree = rootRoute.addChildren([homeRoute, todoRoute])
-export const router = createRouter({routeTree})
+export const router = createRouter({ routeTree })
 
 // Register for type safety
 declare module "@tanstack/react-router" {
