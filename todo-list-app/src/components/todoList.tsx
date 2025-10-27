@@ -1,30 +1,15 @@
 import { useState } from "react";
-import type { Todo } from "../types";
-
+import { useTodos } from "./context/useTodos";
 import TodoListItem from "./TodoListItem";
 
 export default function TodoList() {
-    const [todos, setTodos] = useState<Todo[]>([])
+    const { todos, addTodo, toggleCheckbox, removeItem } = useTodos()
     const [newTodo, setNewTodo] = useState("")
 
-    function toggleCheckbox(index: number) {
-
-        const newTodos = todos.slice()
-        newTodos[index].done = !newTodos[index].done
-        setTodos(newTodos)
-    }
-
-    function removeItem(index: number) {
-        const newTodos = todos.slice()
-        newTodos.splice(index, 1)
-        setTodos(newTodos)
-    }
-
-    function addItem(e: React.FormEvent<HTMLFormElement>) {
+    function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
         e.preventDefault();
-        const newTodos = todos.slice()
-        newTodos.push({ task: newTodo, done: false })
-        setTodos(newTodos)
+        if (!newTodo.trim()) return
+        addTodo(newTodo.trim())
     }
 
     const listItems = todos.map((item, index) => <li key={index}><TodoListItem
@@ -35,7 +20,7 @@ export default function TodoList() {
         <div>
             <ul>{listItems}</ul>
             <div>
-                <form onSubmit={addItem}>
+                <form onSubmit={handleSubmit}>
                     <input value={newTodo} onChange={(e) => { setNewTodo(e.target.value) }}></input>
                     <button type="submit">
                         Add

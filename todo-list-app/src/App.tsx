@@ -1,10 +1,11 @@
 
 import { Link, Outlet } from '@tanstack/react-router'
+import { TodoProvider } from './components/context/TodosContext'
 
 // App is the root layout component defining the structure that contains all the pages
 function App() {
   return (
-    <>
+    <TodoProvider>
       <div>
         <header>
           <nav>
@@ -16,7 +17,7 @@ function App() {
         <Outlet /> { }
       </div>
 
-    </>
+    </TodoProvider>
   )
 }
 
